@@ -1,0 +1,317 @@
+{
+  "name": "zovo-wrangler-cf-viewer",
+  "displayName": "Cloudflare Wrangler Inspector",
+  "description": "Inspect wrangler.toml, wrangler.jsonc and wrangler.json offline in VS Code: KV, R2, D1, Durable Objects, Queues, Service Bindings, Vectorize, AI, routes, crons, environments and static security findings without Cloudflare API or Wrangler CLI calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/wrangler-cf-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/wrangler-cf-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/wrangler-cf-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "cloudflare",
+    "wrangler",
+    "wrangler.toml",
+    "workers",
+    "d1",
+    "r2",
+    "kv",
+    "security"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-cfwview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-cfwview.viewer",
+        "displayName": "Cloudflare Wrangler Inspector",
+        "selector": [
+          {
+            "filenamePattern": "wrangler.toml"
+          },
+          {
+            "filenamePattern": "wrangler.jsonc"
+          },
+          {
+            "filenamePattern": "wrangler.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoCfwview.openWith",
+        "title": "Open in Cloudflare Wrangler Inspector",
+        "category": "Cloudflare Wrangler Inspector",
+        "icon": "$(cloud)"
+      },
+      {
+        "command": "zovoCfwview.openSample",
+        "title": "Open the Sample wrangler.toml File",
+        "category": "Cloudflare Wrangler Inspector"
+      },
+      {
+        "command": "zovoCfwview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Cloudflare Wrangler Inspector"
+      },
+      {
+        "command": "zovoCfwview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Cloudflare Wrangler Inspector"
+      },
+      {
+        "command": "zovoCfwview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Cloudflare Wrangler Inspector"
+      },
+      {
+        "command": "zovoCfwview.auditWorker",
+        "title": "Audit Cloudflare Worker config (Pro, 1 free try)",
+        "category": "Cloudflare Wrangler Inspector"
+      },
+      {
+        "command": "zovoCfwview.diffWrangler",
+        "title": "Compare two Wrangler configs (Pro, 1 free try)",
+        "category": "Cloudflare Wrangler Inspector"
+      },
+      {
+        "command": "zovoCfwview.exportBindingsDoc",
+        "title": "Export bindings, routes and crons (Pro, 1 free try)",
+        "category": "Cloudflare Wrangler Inspector"
+      },
+      {
+        "command": "zovoCfwview.zovoPro.auditWorker",
+        "title": "Zovo Pro: Audit Cloudflare Worker config"
+      },
+      {
+        "command": "zovoCfwview.zovoPro.diffWrangler",
+        "title": "Zovo Pro: Compare two Wrangler configs"
+      },
+      {
+        "command": "zovoCfwview.zovoPro.exportBindingsDoc",
+        "title": "Zovo Pro: Export bindings, routes and crons"
+      },
+      {
+        "command": "zovoCfwview.zovoTitle.auditWorker",
+        "title": "Zovo Pro: Audit Cloudflare Worker config"
+      },
+      {
+        "command": "zovoCfwview.zovoTitle.diffWrangler",
+        "title": "Zovo Pro: Compare two Wrangler configs"
+      },
+      {
+        "command": "zovoCfwview.zovoTitle.exportBindingsDoc",
+        "title": "Zovo Pro: Export bindings, routes and crons"
+      },
+      {
+        "command": "zovoCfwview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCfwview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCfwview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCfwview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCfwview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCfwview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCfwview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoCfwview.zovoTitle.auditWorker",
+          "when": "activeCustomEditorId == 'zovo-cfwview.viewer' && config.zovoCfwview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCfwview.zovoTitle.diffWrangler",
+          "when": "activeCustomEditorId == 'zovo-cfwview.viewer' && config.zovoCfwview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCfwview.zovoTitle.exportBindingsDoc",
+          "when": "activeCustomEditorId == 'zovo-cfwview.viewer' && config.zovoCfwview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoCfwview.openWith",
+          "when": "resourceFilename =~ /^wrangler\\.(toml|jsonc|json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoCfwview.zovoPro.auditWorker",
+          "when": "resourceFilename =~ /^wrangler\\.(toml|jsonc|json)$/i && !explorerResourceIsFolder && config.zovoCfwview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCfwview.zovoPro.diffWrangler",
+          "when": "resourceFilename =~ /^wrangler\\.(toml|jsonc|json)$/i && !explorerResourceIsFolder && config.zovoCfwview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCfwview.zovoPro.exportBindingsDoc",
+          "when": "resourceFilename =~ /^wrangler\\.(toml|jsonc|json)$/i && !explorerResourceIsFolder && config.zovoCfwview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoCfwview.auditWorker",
+          "when": "config.zovoCfwview.showProTools"
+        },
+        {
+          "command": "zovoCfwview.diffWrangler",
+          "when": "config.zovoCfwview.showProTools"
+        },
+        {
+          "command": "zovoCfwview.exportBindingsDoc",
+          "when": "config.zovoCfwview.showProTools"
+        },
+        {
+          "command": "zovoCfwview.zovoPro.auditWorker",
+          "when": "false"
+        },
+        {
+          "command": "zovoCfwview.zovoPro.diffWrangler",
+          "when": "false"
+        },
+        {
+          "command": "zovoCfwview.zovoPro.exportBindingsDoc",
+          "when": "false"
+        },
+        {
+          "command": "zovoCfwview.zovoTitle.auditWorker",
+          "when": "false"
+        },
+        {
+          "command": "zovoCfwview.zovoTitle.diffWrangler",
+          "when": "false"
+        },
+        {
+          "command": "zovoCfwview.zovoTitle.exportBindingsDoc",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Cloudflare Wrangler Inspector",
+      "properties": {
+        "zovoCfwview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Cloudflare Wrangler Inspector."
+        },
+        "zovoCfwview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Wrangler configuration entries shown on one page."
+        },
+        "zovoCfwview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Worker audit, Wrangler diff and bindings/routes/crons export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoCfwview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Wrangler files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoCfwview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.cfwview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoCfwview.start",
+        "title": "Get started with Cloudflare Wrangler Inspector",
+        "description": "Inspect wrangler.toml, wrangler.jsonc and wrangler.json files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a wrangler.toml or wrangler.jsonc file",
+            "description": "Click any wrangler.toml, wrangler.jsonc or wrangler.json file in the Explorer, or run Open in Cloudflare Wrangler Inspector.\n[Open the sample wrangler.toml file](command:zovoCfwview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A wrangler.toml file open in the viewer showing KV, R2, D1, Durable Objects, Queues, Service Bindings, Vectorize, AI, routes, crons, environments and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoCfwview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

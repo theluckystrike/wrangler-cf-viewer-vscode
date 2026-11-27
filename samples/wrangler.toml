@@ -1,0 +1,53 @@
+# Sample wrangler.toml with bindings, routes, crons, environments and static findings
+name = "edge-payments-worker"
+main = "src/index.ts"
+compatibility_date = "2023-05-15"
+workers_dev = true
+
+routes = [
+  { pattern = "api.example.com/*", zone_name = "example.com" },
+  { pattern = "pay.example.com", custom_domain = true }
+]
+
+[triggers]
+crons = ["*/15 * * * *", "0 2 * * *"]
+
+[vars]
+ENVIRONMENT = "production"
+API_SECRET_TOKEN = "cf_live_hardcoded_secret_98765"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "kv_001122334455"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "payments-assets-prod"
+
+[[d1_databases]]
+binding = "SESSIONS"
+database_name = "payments-db"
+database_id = "d1_aabbccdd"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterDO"
+
+[[queues.producers]]
+binding = "EVENTS_QUEUE"
+queue = "payments-events"
+
+[[services]]
+binding = "AUTH_SVC"
+service = "auth-worker"
+
+[[vectorize]]
+binding = "DOCS_INDEX"
+index_name = "docs-embeddings"
+
+[ai]
+binding = "AI"
+
+[env.staging]
+name = "edge-payments-worker-staging"
+workers_dev = true
